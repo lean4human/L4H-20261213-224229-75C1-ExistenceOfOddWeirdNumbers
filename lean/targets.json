@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-224229-75C1-ExistenceOfOddWeirdNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2406930875a45d2847cc7ecf3e4498e1418af154fd3d997c4e5d749f3a3499e8",
+      "source": {
+        "revision": "b8eb2767aeb9be14db6e873bbe06509503221e54",
+        "path": "README.md",
+        "sha256": "7d66d3637698b4f5f46693c299b34ca4ccb6f9f91eef56ab20364437a6a581ba",
+        "authors": [
+          "Stanley J. Benkoski",
+          "Paul Erdős"
+        ],
+        "locator": "Section 9, printed page 94, first question in the paragraph defining weird numbers.",
+        "prior_credit": "Benkoski and Erdős discuss the odd case in their 1974 paper, citing Benkoski’s 1972 note. Fang gives finite exclusion bounds. The Formal Conjectures authors formalized the open statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an odd positive integer that is a weird number?",
+          "title": "Erdős Problem 470 — Existence of odd weird numbers",
+          "value": "A proof needs an odd witness with its divisor-sum and subset-sum properties verified. A disproof must exclude every odd positive integer."
+        },
+        "zh": {
+          "statement": "是否存在一个奇正整数是怪数？",
+          "title": "埃尔德什问题 470：奇数怪数是否存在",
+          "value": "证明需要给出一个满足约数和条件且不存在真因子子集表示的奇数。否证必须排除所有奇正整数。"
+        }
+      }
+    }
+  }
 }
