@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2406930875a45d2847cc7ecf3e4498e1418af154fd3d997c4e5d749f3a3499e8",
-      "source": {
-        "revision": "30be7fa0bb14873b5a647252b5b83f2ee29d698a",
-        "path": "README.md",
-        "sha256": "88b47ce8b6aafe6fdc2127d429201a04cfa41408568b075cc3ae659e61398b85",
-        "authors": [
-          "Stanley J. Benkoski",
-          "Paul Erdős"
-        ],
-        "locator": "Section 9, printed page 94, first question in the paragraph defining weird numbers.",
-        "prior_credit": "Benkoski and Erdős discuss the odd case in their 1974 paper, citing Benkoski’s 1972 note. Fang gives finite exclusion bounds. The Formal Conjectures authors formalized the open statement."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an odd positive integer that is a weird number?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什问题 470：奇数怪数是否存在",
           "value": "证明需要给出一个满足约数和条件且不存在真因子子集表示的奇数。否证必须排除所有奇正整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零由正性排除。一的因子和为一，阈值失败。空集的和为零。总因子和等于两倍 n 时，所有真因子之和等于 n，这使等号情形无法成为怪数。",
+        "correspondence": {
+          "conclusion": "P 等价于有一个奇怪数。否定 P 等价于每个奇正整数都亏缺或可写成互异真因子和，也等价于所有怪数都是偶数。",
+          "correspondence": "从原文的任一奇怪数取同一个 n 作为 Lean 见证。比值阈值移项后正好给出因子和不等式。任何互异真因子表示都能收集成一个 Finset，反向从 Finset 枚举元素即可得到互异表示。因此 Lean 的见证也满足原文条件，两向均覆盖同一正整数域。",
+          "definitions": "原书以总因子和除以 n 至少为二，且 n 不能写成互异真因子和来定义怪数。n 为正，故可等价写成总和至少为两倍 n。Lean 的两个因子有限集合分别给出全体正因子与真因子，子集求和刻画互异相加。",
+          "hypotheses": "n 由外层存在量词绑定，正性和奇性与两项怪数条件在同一个合取内。内层有限集合 ds 由存在量词绑定，属于真因子集合的约束位于该量词下。",
+          "reviewer": "site-review-nPyyx3VLBCytP1YSBHOwT7RKBohT6YcZARAWd-SRrIM",
+          "scope": "本条仅覆盖 470 第一问的闭合存在命题和其否定。第二问要求无穷多个没有怪数真因子的怪数，奇偶均可。Fang 的有限搜索和 Hisamoto 的丰度指数上界各有范围限制。",
+          "source_statement": "Erdős–Graham《Old and new problems and results in combinatorial number theory》1980 年第 9 节印刷页第 94 页，PDF 第 90 页，原问为“Are there any odd weird numbers?”。Benkoski–Erdős 1974 年第 617 页明确写道“we could not decide whether there are any odd weird numbers [1]”。中英文冻结题面展开了“奇数”的正整数范围。"
+        },
+        "dependencies": "目标只导入 Mathlib 并使用其中的自然数、奇性、因子有限集合和求和。固定上游提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos470.erdos_470.parts.i 供范围对照，其分类为研究开放问题。KaTeX 0.19.1 对冻结稿与同修订管理端分别严格解析英文七处、中文九处行内公式。两种语言的题面均为纯文本，假设中的整除下标和大于等于号经渲染与原义一致。",
+        "domains": "外层在自然数中取严格为正且为奇数的 n，等同于全体奇正整数。内层枚举 n 的真因子有限集合的全部子集，元素均为小于 n 的正因子。",
+        "evidence": {
+          "audit_sha256": "363b1fc27b4404f6f679cf12ca94b63982e30d80870a742ec921703a71184ee6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a395c36bba945c3f7119ca6b0c87cb21b07e0d10ebd692960f59f169b1426e49"
+        },
+        "nonvacuity": "奇正整数候选无限。九百四十五是奇数且总因子和超过自身两倍，但移去真因子三和二十七后，其余真因子和恰等于它。这个例子同时显示丰度阈值可以达到，而子集条件仍有独立作用。",
+        "preparer": "site-publication-30be7fa0bb14873b5a647252b5b83f2ee29d698a",
+        "reviewer": "site-review-nPyyx3VLBCytP1YSBHOwT7RKBohT6YcZARAWd-SRrIM",
+        "source_sha256": "88b47ce8b6aafe6fdc2127d429201a04cfa41408568b075cc3ae659e61398b85",
+        "target_digest": "2406930875a45d2847cc7ecf3e4498e1418af154fd3d997c4e5d749f3a3499e8"
+      },
+      "source": {
+        "authors": [
+          "Stanley J. Benkoski",
+          "Paul Erdős"
+        ],
+        "locator": "Section 9, printed page 94, first question in the paragraph defining weird numbers.",
+        "path": "README.md",
+        "prior_credit": "Benkoski and Erdős discuss the odd case in their 1974 paper, citing Benkoski’s 1972 note. Fang gives finite exclusion bounds. The Formal Conjectures authors formalized the open statement.",
+        "revision": "30be7fa0bb14873b5a647252b5b83f2ee29d698a",
+        "sha256": "88b47ce8b6aafe6fdc2127d429201a04cfa41408568b075cc3ae659e61398b85"
+      },
+      "state": "ready",
+      "target_digest": "2406930875a45d2847cc7ecf3e4498e1418af154fd3d997c4e5d749f3a3499e8"
     }
   }
 }
