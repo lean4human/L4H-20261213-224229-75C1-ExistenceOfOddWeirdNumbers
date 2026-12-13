@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零由正性排除。最小奇正整数一因因子和不足而失败。因子和等于两倍自身时，取全部真因子即得到自身。",
+      "clause": "existence",
+      "conclusion": "正向证明断言至少有一个奇正整数满足怪数定义。否证等价于对每个奇正整数证明其因子和小于两倍自身，或给出一个和为自身的真因子子集。",
+      "definitions": "原书用因子和与数本身的比值及互异真因子和定义怪数。冻结目标把比值条件在正域上乘回分母，并以有限集合约束因子互异。",
+      "dependencies": "闭合 Prop 只使用 Mathlib 中的自然数、奇性、自然数算术、因子有限集合以及有限集合的求和。固定上游同问的开放占位声明仅供对照。",
+      "hypotheses": "正性、奇性及怪数的两项条件均置于同一个存在量词之下。见证必须同时满足四项条件，原问允许任意大小的见证。",
+      "nonvacuity": "奇正整数的定义域含一、三等候选。整数九百四十五满足正性、奇性及因子和条件，仍需检查真因子子集条件。",
+      "quantifiers": "外层存在量词只需一个奇正整数见证，内层否定存在量词遍及该见证的全部真因子子集。对整个命题取否定，要求排除每一个奇正整数。",
+      "scope_and_credit": "目标对应 Benkoski–Erdős 1974 年第 617 页讨论的奇数情形，以及 Erdős–Graham 1980 年第 94 页第一问。紧接着的原始怪数无穷性有自己的量词和目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零不满足正性，负整数不属于自然数，一满足正性和奇性但不满足因子和条件，七十因偶性被排除。",
+      "clause": "domain-and-parity",
+      "conclusion": "见证可以是任意奇正整数。后续两个合取条件使用同一见证，因而不能以一个奇数和另一个怪数分别履行条件。",
+      "definitions": "对自然数而言，Odd n 表示存在一个自然数，其两倍加一等于 n。零被正性排除后，自然数域与正整数域一致。",
+      "dependencies": "自然数奇性与通常奇正整数的奇性相同。这里既无需对负数的奇性作约定，也无需假定素因子个数。",
+      "hypotheses": "1974 年第 617 页在定义段首明确限定正整数，随后询问奇数情形。冻结双语题面也明确保留正性和奇性。",
+      "nonvacuity": "三和九都是范围内的奇正整数。原文列出的最小怪数七十被奇性排除，表明怪数的存在与奇数怪数的存在是两个范围。",
+      "quantifiers": "自然数 n 是唯一的外层见证，须同时满足正性和奇性。这在两个方向上都对应原文对奇正整数的存在量化。",
+      "scope_and_credit": "历史来源中奇性属于第一个子问。Erdős Problem 470 的第二问允许任意奇偶性，固定 Formal Conjectures 文件以另一条声明表达它。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于一时只有因子一，所以总和为一。对任意正 n，因子 n 恰计入一次。零的因子集合约定与此范围无关。",
+      "clause": "divisor-sum",
+      "conclusion": "Finset.sum n.divisors id 正好对应原文的总因子和，可将它与 n 的两倍比较，等价于原书中因子和与 n 的比值至少为二。",
+      "definitions": "对正自然数 n，n.divisors 是从一到 n 的整除者组成的有限集合。以 id 求和保留各因子的数值，得到原文的因子和。",
+      "dependencies": "Mathlib 的 Nat.divisors 在闭区间一至 n 中按整除筛选。Finset.sum 与 id 直接给出有限自然数和。",
+      "hypotheses": "目标已有零小于 n，因此正因子的集合有限且包括 n 本身。因子和使用的是该范围内的自然数加法。",
+      "nonvacuity": "三的正因子为一和三，给出总和四。九百四十五的总因子和为一千九百二十，大于它的两倍。",
+      "quantifiers": "对外层选定的 n，和遍及每一个满足整除关系的正因子，并对每个因子恰好计入一次。",
+      "scope_and_credit": "这项定义对应 Benkoski–Erdős 1974 年第 617 页的因子和，以及 Erdős–Graham 第 94 页在丰度比值中使用的分子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 为一时真因子集合为空。选空集时和为零。因子 n 本身被排除，从而单元素集合只包含 n 的平凡表示无效。",
+      "clause": "proper-divisors",
+      "conclusion": "ds ⊆ n.properDivisors 准确刻画可用于表示 n 的互异真因子集合，并允许选取全集或任意子集。",
+      "definitions": "n.properDivisors 过滤从一到小于 n 的自然数，保留能整除 n 的数。子集关系逐个约束 ds 的元素。",
+      "dependencies": "Mathlib 的 Nat.properDivisors 和 Finset 的子集关系提供这里的成员含义。因子的有限性来自它们小于 n。",
+      "hypotheses": "n 为正，候选因子必须为正、整除 n 且严格小于 n。Finset 使同一个因子在所选子集中最多出现一次。",
+      "nonvacuity": "三的真因子集合含一，九的真因子集合含一和三。候选集合可以是单元素或多元素，均遵守原文的互异要求。",
+      "quantifiers": "对选定的 n，ds 中每个元素都必须是 n 的真因子。有限子集可以包含任意个符合限制的元素。",
+      "scope_and_credit": "1980 年印刷页第 94 页和 1974 年印刷页第 617 页均明确使用互异真因子。管理端中英文定义也保留此限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号界点的所有真因子之和正好等于 n，所以等号被子集条件排除。严格丰度约定与该合取给出的怪数集合相同。",
+      "clause": "nondeficiency",
+      "conclusion": "不等式是怪数定义中必须和真因子子集不可表示条件同时成立的一项。它提供因子和的下阈值。",
+      "definitions": "二乘 n 小于等于总因子和表达非亏性。由于 n 为正，这与原书的总因子和除以 n 大于等于二双向等价。",
+      "dependencies": "只需正数乘除保序以及总因子和为真因子和加 n 的恒等式。该比较不依赖任何有限枚举结果。",
+      "hypotheses": "正性允许在原书比值不等式两侧乘 n 而保留方向。冻结中英文假设都显示同一个含等号的阈值。",
+      "nonvacuity": "三的因子和只有四，过不了阈值。九百四十五的因子和超过阈值，表明奇性与该阈值可以同时成立。",
+      "quantifiers": "不等式在存在量词内部作用于同一个候选 n。该项不等式不另引入量词或搜索上界。",
+      "scope_and_credit": "非严格阈值来自 1974 年原论文与 1980 年原书。Fang 和 Hisamoto 使用严格丰度，其差别在等号必为伪完全数这一点上消除。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空子集之和为零，无法表示正 n。全部真因子的总和在等号界点恰为 n，因而提供允许的反例子集。",
+      "clause": "no-subset-sum",
+      "conclusion": "正向证明必须排除任何互异真因子和等于所给见证的可能。否证可以对每个符合阈值的奇正整数提供这样的表示。",
+      "definitions": "ds 是自然数有限集合，成员全属 n 的真因子集合。Finset.sum ds id 按每项的实际数值各加一次。",
+      "dependencies": "有限集合对元素自动去重，且正整数 n 的每个真因子子集都有限。因此互异真因子相加与有限子集求和可以双向转换。",
+      "hypotheses": "判断不可表示性时固定一个正奇候选 n，并穷尽在数学上所有的真因子组合。候选 n 仍须独立满足因子和阈值。",
+      "nonvacuity": "九百四十五的真因子和是九百七十五。移除真因子三和二十七后余下真因子之和等于九百四十五，因此该项排除这个候选。",
+      "quantifiers": "否定包住整个对子集 ds 的存在断言，等价于任一真因子有限子集的和均不等于 n。外层 n 的存在量词保持原方向。",
+      "scope_and_credit": "原书第 94 页及原论文第 617 页均要求互异真因子。正向仍需给出奇数见证，Fang 的两项有限排除和 Hisamoto 的丰度上界均只处理部分范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a395c36bba945c3f7119ca6b0c87cb21b07e0d10ebd692960f59f169b1426e49",
+  "repository": "lean4human/L4H-20261213-224229-75C1-ExistenceOfOddWeirdNumbers",
+  "reviewer_operation": "site-review-nPyyx3VLBCytP1YSBHOwT7RKBohT6YcZARAWd-SRrIM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定来源和独立子问。核对了登记的 Erdős Problem 470 网页快照摘要、Benkoski–Erdős 1974 年论文第 617 页及 Erdős–Graham 1980 年原书印刷页第 94 页的扫描件。原书 PDF 第 90 页直接给出先后两问，第一问是“Are there any odd weird numbers?”，第二问是原始怪数是否有无穷多个。原书第 94 页与 1974 年定义段都明确写互异真因子。按这两处原文展开网站对伪完全数的简写。原问和改写以正性消除分母，并在互异真因子列表与有限子集之间双向转换。两种语言保留相同的外层存在量词、正性、奇性、因子和阈值及内层不可表示条件。\n\n书目和归功。1980 年原书的书名、作者、系列第 28 卷、印刷页和第一问定位与原件一致。历史提问归 Benkoski 与 Erdős，1980 是所引重述来源的年份，重述由 Erdős 与 Graham 署名。1974 年第 617 页讨论未决奇数情形，第 623 页参考文献第 1 项列 Benkoski 1972 年的 E2308，第 79 卷第 774 页。1974 年来源引文与期刊第 28 卷第 617 至 623 页一致。Formal Conjectures 的署名只对应形式化工作。\n\n后续文献和真假范围。Amato、Hasler、Melfi 与 Parton 的 2018 年 2 月 27 日第二版预印本第 5 节 Open Question 5.6 明确要求找到奇数怪数或证明所有怪数为偶数，期刊出处为 Journal of Number Theory 第 201 卷第 436 至 459 页。管理端的 open-as-of 角色与该版本相符。Fang 2022 年第一版定理 1.1 排除小于十的二十一次方的奇数怪数，定理 1.2 排除小于十的二十八次方且丰度差小于十的十四次方的奇数怪数，第一节引述 Melfi 依赖的额外条件。Hisamoto 2026 年第一版定理 1.1 证明丰度指数大于六百三十三蕴涵半完全，注 2 重述奇数存在性问题。丰度有界仍容许低于该界的奇数见证，有限排除也无法覆盖所有奇正整数。资料所给结果与管理端无完整解答引文的状态相符。\n\n分类和坐标。数论主题符合因子、整除和奇性问题，也与题库的 number theory 及 divisors 标签和固定声明的 AMS 11 一致。开放问题形式、研究文献来源和 Erdős 问题集标签有原论文、原书与题库条目支撑。冻结中英文题名、题面、假设、来源与管理端修订三一致。冻结目标字节的 SHA-256 与审核坐标一致。",
+  "source_digest": "88b47ce8b6aafe6fdc2127d429201a04cfa41408568b075cc3ae659e61398b85",
+  "target_id": "proposition"
+}
